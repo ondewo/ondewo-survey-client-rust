@@ -40,8 +40,10 @@ fn sample_survey() -> survey::Survey {
                 question: Some(survey::question::Question::OpenQuestion(
                     survey::OpenQuestion {
                         question_text: "How did we do?".to_string(),
+                        ..Default::default()
                     },
                 )),
+                ..Default::default()
             },
             survey::Question {
                 question: Some(survey::question::Question::ScaleQuestion(
@@ -50,13 +52,17 @@ fn sample_survey() -> survey::Survey {
                         min_value: Some(survey::scale_question::ScaleValue {
                             value: 1,
                             label: "poor".to_string(),
+                            ..Default::default()
                         }),
                         max_value: Some(survey::scale_question::ScaleValue {
                             value: 5,
                             label: "excellent".to_string(),
+                            ..Default::default()
                         }),
+                        ..Default::default()
                     },
                 )),
+                ..Default::default()
             },
         ],
         survey_info: Some(survey::SurveyInfo {
@@ -71,6 +77,7 @@ fn sample_survey() -> survey::Survey {
             survey::SubFlow::Purpose as i32,
         ],
         status: survey::survey::AgentStatus::Updated as i32,
+        ..Default::default()
     }
 }
 
@@ -102,6 +109,7 @@ fn survey_survives_a_serialize_parse_round_trip() {
         Some(survey::question::Question::OpenQuestion(
             survey::OpenQuestion {
                 question_text: "How did we do?".to_string(),
+                ..Default::default()
             }
         ))
     );
@@ -137,6 +145,7 @@ fn a_default_survey_round_trips_to_zero_bytes() {
 fn decoding_skips_an_unknown_field() {
     let mut bytes = survey::GetSurveyRequest {
         survey_id: "survey-42".to_string(),
+        ..Default::default()
     }
     .encode_to_vec();
     // tag 999, wire type 0 (varint), value 1
@@ -229,6 +238,7 @@ fn a_nested_and_repeated_message_round_trips() {
             },
         ],
         next_page_token: "current_index-1--page_size-20".to_string(),
+        ..Default::default()
     };
 
     let parsed = survey::ListSurveysResponse::decode(response.encode_to_vec().as_slice()).unwrap();
@@ -246,12 +256,14 @@ fn a_oneof_keeps_the_variant_it_was_given() {
         identifier: Some(survey::get_survey_answers_request::Identifier::SessionId(
             "session-1".to_string(),
         )),
+        ..Default::default()
     };
     let by_user = survey::GetSurveyAnswersRequest {
         survey_id: "survey-42".to_string(),
         identifier: Some(survey::get_survey_answers_request::Identifier::UserId(
             "session-1".to_string(),
         )),
+        ..Default::default()
     };
 
     // Same payload, different variant - the tag number is what distinguishes them on the wire.
@@ -268,6 +280,7 @@ fn a_oneof_keeps_the_variant_it_was_given() {
     let unset = survey::GetSurveyAnswersRequest {
         survey_id: "survey-42".to_string(),
         identifier: None,
+        ..Default::default()
     };
     assert_ne!(unset.encode_to_vec(), by_session.encode_to_vec());
 }

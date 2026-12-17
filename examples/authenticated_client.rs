@@ -50,6 +50,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let response = client
         .get_all_fhir_survey_answers(survey::GetAllSurveyAnswersRequest {
             survey_id: env::var("ONDEWO_SURVEY_ID")?,
+            ..Default::default()
         })
         .await?
         .into_inner();

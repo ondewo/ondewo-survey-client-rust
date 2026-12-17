@@ -118,8 +118,10 @@ impl Fhir for FakeFhir {
                 question: Some(survey::question::Question::OpenQuestion(
                     survey::OpenQuestion {
                         question_text: "How did we do?".to_string(),
+                        ..Default::default()
                     },
                 )),
+                ..Default::default()
             }],
             status: survey::survey::AgentStatus::Updated as i32,
             ..Default::default()
@@ -141,6 +143,7 @@ impl Fhir for FakeFhir {
         Ok(Response::new(survey::SurveyFhirAnswersResponse {
             survey_id: request.survey_id,
             fhir_questionnaire_responses: vec![fhir_document("QuestionnaireResponse")],
+            ..Default::default()
         }))
     }
 
@@ -162,6 +165,7 @@ impl Fhir for FakeFhir {
                 fhir_document("QuestionnaireResponse"),
                 fhir_document("QuestionnaireResponse"),
             ],
+            ..Default::default()
         }))
     }
 }
@@ -203,6 +207,7 @@ async fn a_unary_call_round_trips_through_the_generated_client_and_server() {
     let response = client
         .get_all_fhir_survey_answers(survey::GetAllSurveyAnswersRequest {
             survey_id: "survey-42".to_string(),
+            ..Default::default()
         })
         .await
         .expect("GetAllFHIRSurveyAnswers must succeed")
@@ -226,6 +231,7 @@ async fn a_well_known_struct_survives_a_real_grpc_hop() {
     let created = client
         .create_fhir_survey(survey::CreateFhirSurveyRequest {
             fhir_questionnaire: Some(fhir_document("Questionnaire")),
+            ..Default::default()
         })
         .await
         .expect("CreateFHIRSurvey must succeed")
@@ -251,6 +257,7 @@ async fn a_server_error_reaches_the_client_as_its_status() {
         .get_fhir_survey_answers(survey::GetSurveyAnswersRequest {
             survey_id: MISSING_SURVEY.to_string(),
             identifier: None,
+            ..Default::default()
         })
         .await
         .expect_err("GetFHIRSurveyAnswers must report the missing survey");
@@ -269,6 +276,7 @@ async fn every_declared_service_method_exists_and_is_routable() {
     client
         .create_fhir_survey(survey::CreateFhirSurveyRequest {
             fhir_questionnaire: Some(fhir_document("Questionnaire")),
+            ..Default::default()
         })
         .await
         .expect("CreateFHIRSurvey");
@@ -278,12 +286,14 @@ async fn every_declared_service_method_exists_and_is_routable() {
             identifier: Some(survey::get_survey_answers_request::Identifier::SessionId(
                 "session-1".to_string(),
             )),
+            ..Default::default()
         })
         .await
         .expect("GetFHIRSurveyAnswers");
     client
         .get_all_fhir_survey_answers(survey::GetAllSurveyAnswersRequest {
             survey_id: "survey-42".to_string(),
+            ..Default::default()
         })
         .await
         .expect("GetAllFHIRSurveyAnswers");
@@ -303,6 +313,7 @@ async fn the_bearer_interceptor_reaches_the_server() {
     client
         .get_all_fhir_survey_answers(survey::GetAllSurveyAnswersRequest {
             survey_id: "survey-42".to_string(),
+            ..Default::default()
         })
         .await
         .expect("GetAllFHIRSurveyAnswers");
@@ -326,6 +337,7 @@ async fn a_client_without_an_interceptor_sends_no_credentials() {
     client
         .get_all_fhir_survey_answers(survey::GetAllSurveyAnswersRequest {
             survey_id: "survey-42".to_string(),
+            ..Default::default()
         })
         .await
         .expect("GetAllFHIRSurveyAnswers");
@@ -345,6 +357,7 @@ async fn a_call_to_an_unreachable_target_fails_as_a_status() {
     let error = client
         .get_all_fhir_survey_answers(survey::GetAllSurveyAnswersRequest {
             survey_id: "survey-42".to_string(),
+            ..Default::default()
         })
         .await
         .expect_err("nothing listens on port 1");
